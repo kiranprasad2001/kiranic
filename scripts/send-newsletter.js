@@ -209,7 +209,11 @@ async function sendEmail(subscriber, articles) {
             from: 'Kiranic AI <kp@news.kiranic.com>',
             to: subscriber.email,
             subject: `Weekly Signals: ${articles[0].title}`,
-            html: htmlContent
+            html: htmlContent,
+            // Lets Gmail/Outlook show their built-in "Unsubscribe" link
+            headers: {
+                'List-Unsubscribe': `<${unsubscribeUrl}>`
+            }
         })
     });
 

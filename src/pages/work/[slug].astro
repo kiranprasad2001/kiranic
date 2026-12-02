@@ -7,16 +7,24 @@ import { ArrowLeft, Layers, Tag } from 'lucide-react';
 
 export async function getStaticPaths() {
     const resume = await getEntry('resume', 'kiran');
+    const titleCounts = resume.data.experience.reduce((acc, p) => {
+        acc[p.title] = (acc[p.title] || 0) + 1;
+        return acc;
+    }, {});
     return resume.data.experience.map(project => ({
         params: { slug: project.slug },
-        props: { project },
+        // Two roles can share a title; add the main technology to tell them apart
+        props: { project, needsSuffix: titleCounts[project.title] > 1 },
     }));
 }
 
-const { project } = Astro.props;
+const { project, needsSuffix } = Astro.props;
+const pageTitle = needsSuffix && project.technologies?.[0]
+    ? `${project.title} (${project.technologies[0]})`
+    : project.title;
 ---
 
-<BaseLayout title={`${project.title} | Work`} description={project.description}>
+<BaseLayout title={`${pageTitle} | Work`} description={project.description}>
     <Navbar />
 
     <main class="flex-grow max-w-5xl mx-auto px-4 sm:px-6 py-16">
