@@ -55,8 +55,8 @@ Today's AI news paints a picture of an industry undergoing rapid transformation 
 ## 📎 Sources
 
 - [Most Significant AI News Post Of The Day: 14 November 2026](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFfhRQhCBX50rR1MAea6tfbBKjLXA8DMnwk46xjduBfIog4qOK8qN11lclH65K1IoQBpaCOax-nsfAKeAjoKB5RglJkS2pf2cXY1P8qDJH6d54qcTrtgSsCMMrl2RmC4ZWJjQxXNnCKqcJH-0IE-7PVkEYiVaIpDE0DmzyJB6VmudTxj7AG2_Y7icg4bjp6u_R7VX_sVxiB4RHD4N01M8F6QYhN3rI=)
-- [AI News for November 14, 2026 — Daily Edition](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE1lStaPfnmZNE2LGaUBdmq3f78ojKHuS2EHyr102McTj7bds2ZLF88E5ixgT0erEVp4aQp07VxKlbNPbkL6qV2D-MgOKi7ph6VwCxRGjw0WkBT2tuIljKfnbjInjNz_WUEBF9J8ece2Owpco-w5_A=)
+- [AI News for November 14, 2026 — Daily Edition](https://aiweekly.co/ai-news-today/edition/2026-11-14)
 - [AI discovers a hidden heart signal that could predict sudden death](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEMlpY2TVSFNOeLg6S7WP3lRB_xyJpwmZNjpi2AG9eteZMVuIsaP6o9tJ673Ajy6Lywy5jy4ZDNQTFfTpuHHA9keUietK6UooLVptlyrMA1wMjkLQ45mukULbnauFlzCJIOl7RZAw6sQY77ZOhnYnTxXxUBo0i39pX_)
-- [EUROPA, the EU's open AI model, is aiming for nearly 1 trillion parameters](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFOWALhnnd4wrmOBafn3G2xxdzt-0uxk8Lcq_pt8G7rzPWA3oVJGqgjPBqFyXK-0LHr5oz-nbcnjhMAITrkonGrG1Kw5x2eu2MDgzNTaosllQLgfdgOBufF0YzBUbPdrIKfWvDikFd9AA==)
+- [EUROPA, the EU's open AI model, is aiming for nearly 1 trillion parameters](https://maccus.fr/en/eu-open-ai-model-europa/)
 - [[AI WEEKLY NEWS RUNDOWN] The Week AI Found Its Single Points of Failure (Nov 15, 2026)](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFJ3ATD4BFZRnFRKYM3PAfOZmUAQgxyFTnfTPUcvjHNsnJ6LbhafvF3LfSQ8bb2PwcJdQtRSTJV5Z6sW_IeX3OZAWJ3CX6mur8IzBq1Bz0gkzDvocN51gf3X8v2edtIJnAXxeHHKF0=)
 - [Nvidia scandal heightening AI rivalry](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG-PRBSpN5oKe2hTzvkpfXMfGixazhdlojztnq9w9_26EKi7QrgN48IXKNnd3_ChnDEnnIFoYlDnrRdiiRWsYWWv8XNjOnzRPD-2CiStWwkkf2ohRqjMjOVMGeJnB9Wc7ki9cHpkpQI=)
