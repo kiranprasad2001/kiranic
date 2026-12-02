@@ -1,0 +1,4 @@
+/* Previously injected by @astrojs/tailwind (applyBaseStyles), which doesn't support Astro 7 */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;

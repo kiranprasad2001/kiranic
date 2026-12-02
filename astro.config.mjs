@@ -1,7 +1,5 @@
 import { defineConfig } from 'astro/config';
-import tailwind from '@astrojs/tailwind';
 import react from '@astrojs/react';
-import cloudflare from '@astrojs/cloudflare';
 
 import sitemap from '@astrojs/sitemap';
 
@@ -33,11 +31,9 @@ export default defineConfig({
   markdown: {
     rehypePlugins: [rehypeDemoteH1],
   },
-  integrations: [tailwind(), react(), sitemap()],
+  integrations: [react(), sitemap()],
+  // Fully static. The server routes (subscribe, unsubscribe, confirm,
+  // trigger-slop) live in /functions as Cloudflare Pages Functions, because
+  // @astrojs/cloudflare v13+ no longer supports Pages.
   output: 'static',
-  adapter: cloudflare({
-    platformProxy: {
-      enabled: true,
-    },
-  })
 });

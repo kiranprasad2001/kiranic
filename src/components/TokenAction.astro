@@ -1,0 +1,93 @@
+---
+// Static page body for the newsletter's emailed links (/unsubscribe, /confirm).
+// The page reads ?token= in the browser and shows a button; clicking it POSTs
+// the token to a Pages Function. Nothing happens on page load, so mail
+// scanners that pre-open links can't trigger the action.
+import { Newspaper, CheckCircle, XCircle } from 'lucide-react';
+
+interface Props {
+    heading: string;
+    prompt: string;
+    buttonLabel: string;
+    endpoint: string;
+    successHeading: string;
+    missingMessage: string;
+}
+
+const { heading, prompt, buttonLabel, endpoint, successHeading, missingMessage } = Astro.props;
+---
+
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 flex justify-center">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-8 max-w-md w-full text-center shadow-lg"
+        data-token-action data-endpoint={endpoint} data-missing={missingMessage}>
+
+        <div data-panel="confirm" class="flex flex-col items-center gap-4">
+            <div class="w-16 h-16 bg-slate-100 dark:bg-slate-800 rounded-full flex items-center justify-center text-slate-500">
+                <Newspaper class="w-8 h-8" />
+            </div>
+            <h1 class="text-2xl font-bold text-slate-900 dark:text-white">{heading}</h1>
+            <p class="text-slate-600 dark:text-slate-300">{prompt}</p>
+            <button type="button" data-submit class="mt-2 px-5 py-2.5 rounded-lg bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-medium hover:opacity-90 transition-opacity disabled:opacity-50">
+                {buttonLabel}
+            </button>
+            <a href="/" class="text-sm text-blue-600 dark:text-blue-400 hover:underline">Never mind, take me home</a>
+        </div>
+
+        <div data-panel="success" class="hidden flex-col items-center gap-4">
+            <div class="w-16 h-16 bg-green-100 dark:bg-green-900/30 rounded-full flex items-center justify-center text-green-600 dark:text-green-400">
+                <CheckCircle class="w-8 h-8" />
+            </div>
+            <h1 class="text-2xl font-bold text-slate-900 dark:text-white">{successHeading}</h1>
+            <p class="text-slate-600 dark:text-slate-300" data-message></p>
+            <a href="/" class="mt-4 text-blue-600 dark:text-blue-400 hover:underline">Return Home</a>
+        </div>
+
+        <div data-panel="error" class="hidden flex-col items-center gap-4">
+            <div class="w-16 h-16 bg-red-100 dark:bg-red-900/30 rounded-full flex items-center justify-center text-red-600 dark:text-red-400">
+                <XCircle class="w-8 h-8" />
+            </div>
+            <h1 class="text-2xl font-bold text-slate-900 dark:text-white">Error</h1>
+            <p class="text-slate-600 dark:text-slate-300" data-message></p>
+            <a href="/" class="mt-4 text-blue-600 dark:text-blue-400 hover:underline">Return Home</a>
+        </div>
+    </div>
+</div>
+
+<script>
+    const root = document.querySelector<HTMLElement>('[data-token-action]');
+    if (root) {
+        const show = (name: string, message?: string) => {
+            root.querySelectorAll<HTMLElement>('[data-panel]').forEach((panel) => {
+                const active = panel.dataset.panel === name;
+                panel.classList.toggle('hidden', !active);
+                panel.classList.toggle('flex', active);
+                if (active && message !== undefined) {
+                    const el = panel.querySelector('[data-message]');
+                    if (el) el.textContent = message;
+                }
+            });
+        };
+
+        const token = new URLSearchParams(location.search).get('token');
+        if (!token) {
+            show('error', root.dataset.missing);
+        }
+
+        const button = root.querySelector<HTMLButtonElement>('[data-submit]');
+        button?.addEventListener('click', async () => {
+            if (!token) return;
+            button.disabled = true;
+            try {
+                const body = new FormData();
+                body.set('token', token);
+                const res = await fetch(root.dataset.endpoint!, { method: 'POST', body });
+                const data = await res.json().catch(() => ({}));
+                show(res.ok ? 'success' : 'error', data.message || 'Something went wrong. Please try again later.');
+            } catch {
+                show('error', 'Network error. Are you offline?');
+            } finally {
+                button.disabled = false;
+            }
+        });
+    }
+</script>

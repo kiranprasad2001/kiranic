@@ -3,14 +3,14 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Navbar from '../../components/Navbar.astro';
 import Footer from '../../components/Footer.astro';
 import { Bot, Terminal, Cpu, Sparkles, AlertTriangle, ArrowLeft, Share2, Tag } from 'lucide-react';
-import { getCollection } from 'astro:content';
+import { getCollection, render } from 'astro:content';
 import Newsletter from '../../components/Newsletter.astro';
 import Comments from '../../components/Comments.astro';
 
 export async function getStaticPaths() {
     const slopEntries = await getCollection('slop');
     return slopEntries.map(entry => ({
-        params: { slug: entry.slug }, props: { entry },
+        params: { slug: entry.id }, props: { entry },
     }));
 }
 
@@ -18,7 +18,7 @@ import { mulberry32, seedFromString } from '../../data/slop';
 
 const { entry } = Astro.props;
 const { headline, summary, date, tags, icon } = entry.data;
-const { Content } = await entry.render();
+const { Content } = await render(entry);
 
 const IconMap: Record<string, any> = {
     Bot, Terminal, Cpu, Sparkles, AlertTriangle
@@ -30,7 +30,7 @@ const Icon = IconMap[icon] || Bot;
 // so it never changes between builds. Reading time is real; the rest is satire.
 const words = entry.body.trim().split(/\s+/).filter(Boolean).length;
 const readingMin = Math.max(1, Math.round(words / 200));
-const rand = mulberry32(seedFromString(entry.slug));
+const rand = mulberry32(seedFromString(entry.id));
 const confidence = 88 + Math.floor(rand() * 12);          // 88–99% (always overconfident)
 const tokensBurned = (2 + Math.floor(rand() * 18)) / 1;   // "k" tokens
 const humanEdits = Math.floor(rand() * 3);                // 0–2 reluctant human touches
