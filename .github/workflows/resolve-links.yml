@@ -1,0 +1,33 @@
+name: Resolve Grounding Links
+
+# One-off: rewrites expired-prone Gemini grounding redirects in existing
+# articles to their real URLs. Runs on pushes to this branch only.
+on:
+  push:
+    branches: [chore/lecture-meta]
+    paths: ['.github/workflows/resolve-links.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  resolve:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Resolve links
+        run: node scripts/resolve-links.js
+
+      - name: Commit
+        uses: stefanzweifel/git-auto-commit-action@v4
+        with:
+          commit_message: "chore: resolve Gemini grounding links to real URLs"
+          file_pattern: "src/content/slop/**/*.md"
+          commit_user_name: "AI Slop Bot"
+          commit_user_email: "bot@kiranic.com"
