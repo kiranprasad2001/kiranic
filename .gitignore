@@ -9,4 +9,4 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 .env
-emails.txt
+emails.txt.dev.vars

@@ -4,11 +4,11 @@ import Navbar from "../components/Navbar.astro";
 import Footer from "../components/Footer.astro";
 import ProjectCard from "../components/ProjectCard.astro";
 import ResumeSection from "../components/ResumeSection.astro";
-import { getEntry } from 'astro:content';
+import { getEntry, render } from 'astro:content';
 
 const resumeEntry = await getEntry('resume', 'kiran');
-const { data, render } = resumeEntry;
-const { Content } = await render();
+const { data } = resumeEntry;
+const { Content } = await render(resumeEntry);
 
 const { name, title: roleTitle, email, location, linkedin, skills, experience, education } = data;
 const title = "Resume";
