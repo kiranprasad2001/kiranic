@@ -105,3 +105,18 @@ graph TD
 - `/confirm` shows a button on GET and sets `confirmed = 1` on POST, so link scanners can't confirm on someone's behalf.
 - `scripts/send-newsletter.js` only emails rows with `confirmed = 1`.
 - Schema change: `migrations/0002_add_double_opt_in.sql`. Existing subscribers default to confirmed.
+
+## Pages Functions (Astro 7, Dec 2026)
+
+`@astrojs/cloudflare` v13+ dropped Cloudflare Pages support, so the site is now fully static and the server routes moved to `functions/api/` as Pages Functions:
+
+| Route | File |
+|---|---|
+| `POST /api/subscribe` | `functions/api/subscribe.ts` |
+| `POST /api/confirm` | `functions/api/confirm.ts` |
+| `POST /api/unsubscribe` | `functions/api/unsubscribe.ts` |
+| `POST /api/trigger-slop` | `functions/api/trigger-slop.ts` |
+
+`/confirm` and `/unsubscribe` are static pages (`src/components/TokenAction.astro`) that read `?token=` in the browser and POST it to the matching function when the button is clicked. Bindings (`DB`) and secrets (`RESEND_API_KEY`, `GITHUB_PAT`) come from the Pages project settings, as before.
+
+Local testing: `npm run preview:pages` (add a `.dev.vars` file for secrets and pass `--d1 DB=<database_id>` to use a local D1).

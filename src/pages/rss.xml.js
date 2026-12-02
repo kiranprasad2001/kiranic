@@ -11,7 +11,7 @@ export async function GET(context) {
             title: post.data.headline,
             pubDate: post.data.date,
             description: post.data.summary,
-            link: `/ai-slop/${post.slug}/`,
+            link: `/ai-slop/${post.id}/`,
             content: post.body,
             categories: post.data.tags,
         })),

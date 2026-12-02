@@ -6,7 +6,7 @@ import { getCollection } from 'astro:content';
 let slopSlugs: string[] = [];
 try {
     const slop = await getCollection('slop');
-    slopSlugs = slop.map((s) => s.slug);
+    slopSlugs = slop.map((s) => s.id);
 } catch {
     slopSlugs = [];
 }
