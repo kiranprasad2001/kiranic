@@ -1,7 +1,10 @@
+// Cloudflare Pages Function: POST /api/subscribe
+// (moved from src/pages/api/subscribe.ts when the site went fully static on Astro 7)
 
-export const prerender = false;
-
-import type { APIRoute } from 'astro';
+interface Env {
+    DB: D1Database;
+    RESEND_API_KEY?: string;
+}
 
 // Simple in-memory rate limiter: max 5 requests per IP per minute
 const rateLimitMap = new Map<string, { count: number; resetAt: number }>();
@@ -54,7 +57,8 @@ async function sendConfirmationEmail(apiKey: string, email: string, token: strin
     }
 }
 
-export const POST: APIRoute = async ({ request, locals, clientAddress }) => {
+export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
+    const clientAddress = request.headers.get('CF-Connecting-IP') || 'unknown';
     if (isRateLimited(clientAddress)) {
         return new Response(JSON.stringify({ message: "Too many requests. Please try again later." }), { status: 429 });
     }
@@ -73,10 +77,9 @@ export const POST: APIRoute = async ({ request, locals, clientAddress }) => {
             }), { status: 400 });
         }
 
-        // Access D1 database from Cloudflare runtime
-        const runtime = (locals as Record<string, any>).runtime;
-        const db = runtime?.env?.DB;
-        const resendKey = runtime?.env?.RESEND_API_KEY;
+        // D1 binding and secrets come from the Pages project settings
+        const db = env.DB;
+        const resendKey = env.RESEND_API_KEY;
 
         if (!db) {
             throw new Error("Database binding 'DB' is missing");
@@ -130,4 +133,4 @@ export const POST: APIRoute = async ({ request, locals, clientAddress }) => {
             message: "Something went wrong on our side. Please try again later."
         }), { status: 500 });
     }
-}
+};

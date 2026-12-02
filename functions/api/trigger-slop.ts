@@ -1,6 +1,9 @@
-export const prerender = false;
+// Cloudflare Pages Function: POST /api/trigger-slop
+// (moved from src/pages/api/trigger-slop.ts when the site went fully static on Astro 7)
 
-import type { APIRoute } from 'astro';
+interface Env {
+    GITHUB_PAT?: string;
+}
 
 // Strict rate limit: max 2 triggers per IP per minute
 const rateLimitMap = new Map<string, { count: number; resetAt: number }>();
@@ -18,16 +21,13 @@ function isRateLimited(ip: string): boolean {
     return entry.count > RATE_LIMIT_MAX;
 }
 
-export const POST: APIRoute = async (context) => {
-    if (isRateLimited(context.clientAddress)) {
+export const onRequestPost: PagesFunction<Env> = async (context) => {
+    const clientAddress = context.request.headers.get('CF-Connecting-IP') || 'unknown';
+    if (isRateLimited(clientAddress)) {
         return new Response(JSON.stringify({ error: "Too many requests. Please try again later." }), { status: 429 });
     }
-    // Try to get secret from Cloudflare Runtime (Production) or import.meta (Dev/Build)
-    const runtime = context.locals.runtime as any;
-    const env = runtime?.env || {};
-
-    // Check both sources
-    const GITHUB_PAT = env.GITHUB_PAT || import.meta.env.GITHUB_PAT;
+    // Secret comes from the Cloudflare Pages project settings
+    const GITHUB_PAT = context.env.GITHUB_PAT;
 
     const REPO_OWNER = 'kiranprasad2001';
     const REPO_NAME = 'kiranic';

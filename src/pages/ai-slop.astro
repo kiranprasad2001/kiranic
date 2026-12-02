@@ -15,7 +15,7 @@ const IconMap: Record<string, any> = {
 const allSlop = await getCollection('slop');
 const aiNews = allSlop.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf()).map(entry => ({
     ...entry.data,
-    slug: entry.slug,
+    slug: entry.id,
     icon: IconMap[entry.data.icon] || Bot
 }));
 ---
