@@ -34,7 +34,7 @@ export const POST: APIRoute = async ({ request, locals, clientAddress }) => {
 
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
             return new Response(JSON.stringify({
-                message: `Invalid email format. Server received: '${email}' (Length: ${email.length})`
+                message: "That doesn't look like a valid email address."
             }), { status: 400 });
         }
 
@@ -46,7 +46,7 @@ export const POST: APIRoute = async ({ request, locals, clientAddress }) => {
         const db = runtime?.env?.DB;
 
         if (!db) {
-            throw new Error(`Database binding 'DB' is missing. Available keys: ${Object.keys(runtime?.env || {}).join(', ')}`);
+            throw new Error("Database binding 'DB' is missing");
         }
 
         // Check if exists
@@ -70,7 +70,7 @@ export const POST: APIRoute = async ({ request, locals, clientAddress }) => {
     } catch (error: any) {
         console.error('Subscription error:', error);
         return new Response(JSON.stringify({
-            message: `Server error: ${error.message || error.toString()}`
+            message: "Something went wrong on our side. Please try again later."
         }), { status: 500 });
     }
 }

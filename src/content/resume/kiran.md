@@ -52,7 +52,7 @@ experience:
       - "Implemented SmartComms in AWS cloud in lower and higher regions along with Queue, batch setup and handshake with upstream and downstream azure applications."
       - "Architected an AI-driven PII content validation tool ensuring 100% compliance with new privacy regulations across millions of generated documents."
       - "Managed a cross-functional team of 15 developers and business analysts, bridging the gap between technical implementation and stakeholder requirements."
-      - "Implemented manitoba accessibility compliance for member statements."
+      - "Implemented Manitoba accessibility compliance for member statements."
     tags: ["TCS", "SmartComms", "AI", "Python"]
     year: "May 2025 – Present"
     technologies: ["SmartComms", "Python", "AWS", "Jira", "React"]
@@ -62,8 +62,8 @@ experience:
 
 
   - title: "Digital Transformation Lead / Product Consultant"
-    slug: "digital-transformation-lead"
-    description: "Leading digital migration initiatives for a major Canadian bank and US insurer. Techincal pitch to another major Canadian bank in identifying potential migration strategy and winning a cumulative projects worth 3.5 million."
+    slug: "digital-transformation-lead-quadient"
+    description: "Leading digital migration initiatives for a major Canadian bank and US insurer. Technical pitch to another major Canadian bank in identifying potential migration strategy and winning a cumulative projects worth 3.5 million."
     details:
       - "Orchestrated the migration of 1500+ complex bills and regulatory communications from legacy Documaker to Quadient Inspire and custom angular application, relieving technical debt and reducing maintenance costs by 50%."
       - "Implemented a Python-based automated accessibility testing framework that assisted QA in reducing effort of 2 months to 15 days."

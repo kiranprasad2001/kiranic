@@ -3,6 +3,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import 'dotenv/config';
 import { jsonrepair } from 'jsonrepair';
+import { isGroundingUrl, resolveGroundingUrl, resolveLinksInText } from './resolve-links.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -44,7 +45,8 @@ function slugify(text) {
         .replace(/\-\-+/g, '-')
         .replace(/^-+/, '')
         .replace(/-+$/, '')
-        .substring(0, 80); // Cap slug length for sanity
+        .substring(0, 80) // Cap slug length for sanity
+        .replace(/-+$/, ''); // Don't leave a trailing hyphen after the cut
 }
 
 // Resolve the best available Gemini model at runtime.
@@ -256,6 +258,17 @@ async function main() {
         // Ensure sources array exists
         if (!Array.isArray(newItem.sources)) {
             newItem.sources = [];
+        }
+
+        // Replace short-lived Gemini grounding redirects with the real article URLs
+        for (const source of newItem.sources) {
+            if (isGroundingUrl(source.url)) {
+                const real = await resolveGroundingUrl(source.url);
+                if (real) source.url = real;
+            }
+        }
+        if (typeof newItem.content === 'string') {
+            newItem.content = (await resolveLinksInText(newItem.content)).text;
         }
 
         console.log("Digest Generated:", newItem.headline);
