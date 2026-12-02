@@ -96,3 +96,12 @@ graph TD
   - Verifies token existence.
   - Executes `DELETE FROM subscribers WHERE token = ?`.
   - Renders a success or error message to the user.
+
+## Double opt-in (added Dec 2026)
+
+- `POST /api/subscribe` inserts new addresses with `confirmed = 0` and emails a link to `/confirm?token=...` through Resend. The Worker needs `RESEND_API_KEY` set as a secret in the Cloudflare Pages project.
+- The reply is the same whether or not the address is already subscribed, so the form can't be used to check who is on the list.
+- Confirmation emails to the same unconfirmed address are sent at most once every 24 hours (`confirm_sent_at`).
+- `/confirm` shows a button on GET and sets `confirmed = 1` on POST, so link scanners can't confirm on someone's behalf.
+- `scripts/send-newsletter.js` only emails rows with `confirmed = 1`.
+- Schema change: `migrations/0002_add_double_opt_in.sql`. Existing subscribers default to confirmed.
