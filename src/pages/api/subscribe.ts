@@ -19,6 +19,41 @@ function isRateLimited(ip: string): boolean {
     return entry.count > RATE_LIMIT_MAX;
 }
 
+// Minimum time between confirmation emails to the same unconfirmed address
+const RESEND_INTERVAL = 24 * 60 * 60 * 1000;
+
+async function sendConfirmationEmail(apiKey: string, email: string, token: string) {
+    const confirmUrl = `https://kiranic.com/confirm?token=${token}`;
+    const html = `
+        <div style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; max-width: 480px; margin: 0 auto; padding: 24px; color: #1e293b;">
+            <h2 style="margin: 0 0 12px;">Confirm your subscription</h2>
+            <p>Someone (hopefully you) asked to get the weekly AI Slop newsletter from kiranic.com at this address.</p>
+            <p style="margin: 24px 0;">
+                <a href="${confirmUrl}" style="background: #292330; color: #ffffff; padding: 12px 20px; border-radius: 8px; text-decoration: none; display: inline-block;">Confirm subscription</a>
+            </p>
+            <p style="font-size: 13px; color: #64748b;">If this wasn't you, ignore this email and you won't hear from us again.</p>
+        </div>
+    `;
+
+    const res = await fetch('https://api.resend.com/emails', {
+        method: 'POST',
+        headers: {
+            'Authorization': `Bearer ${apiKey}`,
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+            from: 'Kiranic AI <kp@news.kiranic.com>',
+            to: email,
+            subject: 'Confirm your kiranic.com newsletter subscription',
+            html
+        })
+    });
+
+    if (!res.ok) {
+        throw new Error(`Resend failed: ${res.status} ${await res.text()}`);
+    }
+}
+
 export const POST: APIRoute = async ({ request, locals, clientAddress }) => {
     if (isRateLimited(clientAddress)) {
         return new Response(JSON.stringify({ message: "Too many requests. Please try again later." }), { status: 429 });
@@ -38,34 +73,56 @@ export const POST: APIRoute = async ({ request, locals, clientAddress }) => {
             }), { status: 400 });
         }
 
-        // Generate a secure unsubscribe token
-        const token = crypto.randomUUID();
-
         // Access D1 database from Cloudflare runtime
         const runtime = (locals as Record<string, any>).runtime;
         const db = runtime?.env?.DB;
+        const resendKey = runtime?.env?.RESEND_API_KEY;
 
         if (!db) {
             throw new Error("Database binding 'DB' is missing");
         }
-
-        // Check if exists
-        const { results } = await db.prepare("SELECT email FROM subscribers WHERE email = ?").bind(email).all();
-
-        if (results.length > 0) {
-            return new Response(JSON.stringify({
-                message: "You're already subscribed! (But we appreciate the enthusiasm)"
-            }), { status: 200 });
+        if (!resendKey) {
+            throw new Error("RESEND_API_KEY is not set in the Pages environment");
         }
 
-        // Insert
-        await db.prepare("INSERT INTO subscribers (email, token) VALUES (?, ?)")
-            .bind(email, token)
+        // Same reply whether or not the address is already on the list,
+        // so the form can't be used to check who is subscribed.
+        const okResponse = new Response(JSON.stringify({
+            message: "Almost there! Check your inbox and click the link to confirm."
+        }), { status: 200 });
+
+        const { results } = await db
+            .prepare("SELECT token, confirmed, confirm_sent_at FROM subscribers WHERE email = ?")
+            .bind(email)
+            .all();
+        const existing = results[0] as { token: string; confirmed: number; confirm_sent_at: string | null } | undefined;
+
+        if (existing?.confirmed) {
+            return okResponse;
+        }
+
+        let token: string;
+        if (existing) {
+            // Unconfirmed: resend at most once a day so the form can't be used to spam someone
+            const lastSent = existing.confirm_sent_at ? Date.parse(existing.confirm_sent_at + 'Z') : 0;
+            if (Date.now() - lastSent < RESEND_INTERVAL) {
+                return okResponse;
+            }
+            token = existing.token;
+        } else {
+            token = crypto.randomUUID();
+            await db.prepare("INSERT INTO subscribers (email, token, confirmed) VALUES (?, ?, 0)")
+                .bind(email, token)
+                .run();
+        }
+
+        await sendConfirmationEmail(resendKey, email, token);
+
+        await db.prepare("UPDATE subscribers SET confirm_sent_at = CURRENT_TIMESTAMP WHERE email = ?")
+            .bind(email)
             .run();
 
-        return new Response(JSON.stringify({
-            message: "Success! You have joined the collective hallucination."
-        }), { status: 200 });
+        return okResponse;
 
     } catch (error: any) {
         console.error('Subscription error:', error);

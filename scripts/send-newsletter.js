@@ -30,7 +30,7 @@ async function getSubscribers() {
             'Content-Type': 'application/json'
         },
         body: JSON.stringify({
-            sql: "SELECT email, token FROM subscribers"
+            sql: "SELECT email, token FROM subscribers WHERE confirmed = 1"
         })
     });
 
