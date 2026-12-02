@@ -44,10 +44,10 @@ Today's AI landscape is characterized by a rapid acceleration of capabilities, w
 
 ## 📎 Sources
 
-- [Jensen Huang reinstated as Nvidia CEO after Trump intervenes - The Guardian](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF5DyQLlumpxvGXpQvKt2JzhXzGjMT1Am2ZXKFr0hB9yEB-lkANPI6b3f2Wvt23BkQF5QEkZABFAbKRosbNZd-awxxnNK0OO_CNbMhPFQFwyo3vXqN3OsDaNMZH96dGpCn3NIrpRVePDp4C4WWUs1nIGDYY7jQcATYo42zq5B8Jlg7KbzpU5tfueXC3d9TQ0ircsHyuuP2HnKfLOG5FgwY=)
-- [Advancing chip design with OpenAI models](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGsZ6xpxhj8B1z4S9xdfnkM_e3as20VjzSoXCYPGMnGO_I73Fu2LJuQnCS3UnaKfY5bh8COMZqFR6dJjJaKmUIzjDpXieQePJLhjA9l0oUrII_ODP2IwVcq_ZBLR7X0MRE2YbI6y91reEr6C2pqqr2H4lEMxRcqvXSBsA==)
-- [The AI hardware loop that threatens Nvidia's future, even with Jensen Huang back](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFya3Lo8GIM-6tOI_k8-b6doQXS6FKht_SOhXUaSUrM2peOAbeShWkwPhSF7q1hyX7I1vD-HEOyx_KCUGSllAEXffekGjyjNZo8be1eKGip8rQOY1jVf4I89v4cTuV-mMlfHwvqrqAWbV8qqvCt7rgQLHe9WczMo3UJFFCz68cPmJT8f83bLn8lWvEV1X6Mv5m-WjRfGf6W88Ae2ssx8y7WTAwP_X2qF2IUSf7ke4QmZTRX-BHMpydNsg==)
+- [Jensen Huang reinstated as Nvidia CEO after Trump intervenes - The Guardian](https://www.theguardian.com/technology/2026/nov/23/jensen-huang-reinstated-as-nvidia-chief-executive)
+- [Advancing chip design with OpenAI models](https://openai.com/index/advancing-chip-design-with-our-models/)
+- [The AI hardware loop that threatens Nvidia's future, even with Jensen Huang back](https://africa.businessinsider.com/news/the-ai-hardware-loop-that-threatens-nvidias-future-even-with-jensen-huang-back/3hm32ef)
 - [Elon Musk once again promises Tesla's new autonomous driving is better than humans](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFT34cEqP6JP9JCcF91AlqRl9hupa4QsKapsWeipMHTrbTFGERSlATC66v9qFsOGav_slkRL_ft5oFgfrXWUQLcxCDvU66rqfL33SRAtYU8gW26Jdw43Ipnja97t_nQLo592wheCljf6v-Fj4g1z-a7_S0vyG79l0ps7JTJh1O3xP9qZ6BMa00Ce_-i4JQtQzRRsV91KKNT0HgPj50HfZ9pfmsaqeP1c-BHfCOoT4A-Tgc=)
-- [An updated Clairic and Clairic-flash are now open-weight, from the new Workers AI Superintelligence team | Cloudflare Blog](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQF0CkzYIlJfe5Pcc-lhWWU_Dr2a-evh-aMrpCg0v8A4gHZDd4fIXVMGKylLVPtQOG3UeIUHuZIjkk40GEYsUKTpnJnu0CNR8C7erOuHL_ZnzZshi0exju5_oTxyP5x2vDgzB1f5)
-- [AI Act | Shaping Europe's digital future - European Union](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFuQxfYajH_0JtMG6qtOKPe_U9OWU9ulm3C8Krv1m2vUDe34Ajv-oXjU6BDt5mhck0NgA_4opHMZ_Twe-dzVx56FxaIV15YEynIOjzb8T4U-gKMbqp49EMEltJ9_nF8VL8fTlPgdaiBhNVsYgRKz7qEyhQGXZC86ym9C2zFiNDH9m_MRo0=)
-- [Megaspeed - Wikipedia](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG6OY1bB_6aT5Zmvgy8gvCwEnfDnaXLW3zW1SaGlDoDYzGoLppGgBOC6Gfm2aJYC6qVcJCwsOsB7MXpYnFoMMN-R6cmJdNlw7G5Dridx_qDyr7O1k-tB6_Jw_uMZb97gbVuHw==)
+- [An updated Clairic and Clairic-flash are now open-weight, from the new Workers AI Superintelligence team | Cloudflare Blog](https://blog.cloudflare.com/open-clairic/)
+- [AI Act | Shaping Europe's digital future - European Union](https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai)
+- [Megaspeed - Wikipedia](https://en.wikipedia.org/wiki/Megaspeed)
