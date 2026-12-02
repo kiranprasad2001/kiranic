@@ -46,7 +46,7 @@ Today's AI digest highlights a fascinating duality: the relentless march of tech
 
 ## 📎 Sources
 
-- [This AI Tweaks LLM Neural Networks Like a Gene Editor - Singularity Hub](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEinlVsagYojdrPGrJI6TaByQjs2jo58YeapWEVnHIIWgpEIQYRYv9d715qu32IqodIvxBmodzTvfBZEfuEYd_Bt76NhFzslT_63w4jpDKJbVxc40RRxL-Id6alMLAlifCYgm564TBwC9aUJLhUMebXxlTmA_QgJ_vU5ipoAtrxuARHjrI3X4Vtev12Lmtu00KyCyz4Czs=)
-- [DeepMind's Gemini Robotics 2.5 Aims to Make Robots Safer, More Dexterous, and Faster Learners - InfoQ](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHmh64YMPrzW_GrUltn1o6rlURf3RaNqKgp76Z9MZM--dg1hsUcCXloNePW7e1-XpxYVqoRuyj-SMzmFO2-SPp4bueIxSvRU62W2vF13NCmWggr8BCN1PIwAmgPika9eJaIBYRdERYhffwmZrLHEEMAPGh8yFiiheSNIA==)
+- [This AI Tweaks LLM Neural Networks Like a Gene Editor - Singularity Hub](https://singularityhub.com/2026/11/25/this-ai-tweaks-llm-neural-networks-like-a-gene-editor/)
+- [DeepMind's Gemini Robotics 2.5 Aims to Make Robots Safer, More Dexterous, and Faster Learners - InfoQ](https://www.infoq.com/news/2026/11/deepmind-gemini-robotics-2-5/)
 - [Agentic AI: the UK FCA sets out expectations for firms and providers | Freshfields](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFvJnNYRIiOZOG271GJXPmstHpIf8Z-_alGLiyV9IRUxqgbVL6P0IQOkc3cahd1LLQeED3dUt3HXOl2k8RlPbkrE6u3B8kXlwVC5ciemt2xlkV9thqgVON4YmDrB7mo040v53BNooKgitGhNYZMomuqmxny6oTyjFnJnxEMmZLQoR4ckIDQZOgmbdFFRXt1FWmJMDcbYc3qSes26TaJHtnzNqbrAr2SvbolRpuK448Uc5AZLu-JKd1gxJY_gJHoOgq8tbXhUO6J_OA8LuQ=)
-- [Even the best AI agents struggle with everyday life - TechCrunch](https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFeqPquF5wy8Uw4J1DKhA9zf94iw1GU0kWU0TTCzhsrxlWReeoLsYoK9v1RPvc3W8K67p4-L3rkhh2SUBCtDgWKfNWLc_FDIxzZi_S9wShUuKd7jd13QaKAzNYdeRiPSTQEsfDpYOMwmm5WSE4ZU_CoxVcGkZs-KpS1ArpZyeAGvHbMeMKjCbiDdr-LAid1Qdg=)
+- [Even the best AI agents struggle with everyday life - TechCrunch](https://techcrunch.com/2026/11/24/even-the-best-ai-agents-struggle-with-everyday-life/)
