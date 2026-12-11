@@ -10,8 +10,8 @@ import { buildSlop, mulberry32, seedFromString } from '../data/slop';
 const todayKey = new Date().toISOString().split('T')[0];
 const slopOfTheDay = buildSlop(mulberry32(seedFromString(todayKey)));
 
-const title = "Digital Transformation & Cloud Strategy";
-const description = "Enterprise CCM Architect. 13+ years modernizing legacy systems for banking and insurance.";
+const title = "CCM & AI Solutions Architect";
+const description = "CCM & AI Solutions Architect in Toronto. 13+ years modernizing customer communications for banking and insurance, now building AI into document pipelines.";
 
 const resumeEntry = await getEntry('resume', 'kiran');
 const experience = resumeEntry.data.experience.slice(0, 4);
@@ -29,14 +29,15 @@ const latestSlop = allSlop.length > 0
         {/* Hero — minimal */}
         <section class="max-w-5xl mx-auto px-4 sm:px-6 pt-24 pb-16 md:pt-32 md:pb-24">
             <p class="font-mono text-sm text-brand-teal dark:text-brand-teal-light mb-4 tracking-wide">
-                ECM / CCM / CXM / Cloud
+                CCM / AI / Cloud
             </p>
-            <h1 class="text-4xl md:text-5xl font-bold tracking-tight text-slate-900 dark:text-white mb-6 leading-[1.1] max-w-3xl">
-                Architecting the future of digital experience.
+            <h1 class="text-4xl md:text-5xl font-bold tracking-tight text-slate-900 dark:text-white mb-6 leading-[1.1] max-w-3xl [text-wrap:balance]">
+                Modernizing regulated customer communications with cloud and AI.
             </h1>
             <p class="text-lg text-slate-600 dark:text-slate-400 leading-relaxed max-w-2xl mb-10">
-                13+ years transforming complex legacy infrastructure into agile, cloud-native ecosystems.
-                Specializing in regulatory communications and enterprise content strategies.
+                13+ years moving banks and insurers off legacy document platforms (Documaker, Quadient, OpenText)
+                onto cloud-native CCM. Now building AI into those pipelines: PII validation, automated QA,
+                and agentic document workflows.
             </p>
 
             <div class="flex flex-wrap items-center gap-4">
@@ -51,6 +52,12 @@ const latestSlop = allSlop.length > 0
                     class="inline-flex items-center gap-2 px-5 py-2.5 border border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-300 font-medium text-sm rounded-md hover:border-brand-teal dark:hover:border-brand-teal transition-colors"
                 >
                     Visit the lab
+                </a>
+                <a
+                    href="/resume.pdf"
+                    class="inline-flex items-center gap-2 px-5 py-2.5 text-slate-600 dark:text-slate-400 font-medium text-sm hover:text-brand-teal transition-colors"
+                >
+                    Resume (PDF)
                 </a>
             </div>
 
