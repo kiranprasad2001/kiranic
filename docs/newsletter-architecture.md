@@ -115,7 +115,7 @@ graph TD
 | `POST /api/subscribe` | `functions/api/subscribe.ts` |
 | `POST /api/confirm` | `functions/api/confirm.ts` |
 | `POST /api/unsubscribe` | `functions/api/unsubscribe.ts` |
-| `POST /api/trigger-slop` | `functions/api/trigger-slop.ts` |
+| `POST /api/trigger-slop` | `functions/api/trigger-slop.ts` (requires `X-Trigger-Secret` header matching the `TRIGGER_SECRET` secret; returns 404 if unset or wrong) |
 
 `/confirm` and `/unsubscribe` are static pages (`src/components/TokenAction.astro`) that read `?token=` in the browser and POST it to the matching function when the button is clicked. Bindings (`DB`) and secrets (`RESEND_API_KEY`, `GITHUB_PAT`) come from the Pages project settings, as before.
 
