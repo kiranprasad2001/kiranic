@@ -56,7 +56,9 @@ const currentYear = new Date().getFullYear();
         // Start somewhere random so repeat visits feel fresh, then rotate.
         let i = Math.floor(Math.random() * taglines.length);
         el.textContent = taglines[i];
-        setInterval(() => {
+        // Rotate only for visitors who haven't asked for reduced motion.
+        const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (!reduceMotion) setInterval(() => {
             i = (i + 1) % taglines.length;
             el.style.opacity = "0";
             el.style.transition = "opacity .4s";
