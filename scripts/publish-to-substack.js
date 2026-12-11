@@ -53,7 +53,10 @@ function parseFrontmatter(content) {
 async function main() {
     console.log("Starting Substack Publisher...");
 
-    const latestFile = getLatestFile(CONTENT_DIR);
+    // Prefer the file the workflow says was just merged. File mtimes are all the
+    // same in a fresh checkout, so "latest by mtime" is only reliable right after
+    // the generator writes the file in the same job.
+    const latestFile = process.env.SLOP_FILE || getLatestFile(CONTENT_DIR);
     if (!latestFile) {
         console.error("No content found to publish.");
         process.exit(1);

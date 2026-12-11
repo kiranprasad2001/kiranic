@@ -1,0 +1,55 @@
+name: Publish AI Slop to Substack
+
+# Runs when a reviewed AI Slop PR is merged into main (moved here from the
+# generation workflow so only reviewed digests are cross-posted).
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'src/content/slop/**/*.md'
+  workflow_dispatch:
+    inputs:
+      file:
+        description: 'Path of the digest to publish (e.g. src/content/slop/2026/12/my-post.md)'
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install Dependencies
+        run: npm ci
+
+      - name: Find the newly added digest
+        id: find
+        run: |
+          if [ -n "${{ github.event.inputs.file }}" ]; then
+            FILE="${{ github.event.inputs.file }}"
+          else
+            FILE=$(git diff --name-only --diff-filter=A HEAD^1 HEAD -- 'src/content/slop/' | grep '\.md$' | tail -n 1)
+          fi
+          echo "file=$FILE" >> "$GITHUB_OUTPUT"
+          echo "Digest to publish: ${FILE:-none (edit to an existing post, skipping)}"
+
+      - name: Publish to Substack
+        if: steps.find.outputs.file != ''
+        env:
+          SUBSTACK_COOKIE: ${{ secrets.SUBSTACK_COOKIE }}
+          SUBSTACK_DOMAIN: ${{ secrets.SUBSTACK_DOMAIN }}
+          SLOP_FILE: ${{ steps.find.outputs.file }}
+        run: node scripts/publish-to-substack.js
+        continue-on-error: true # Don't fail the workflow if Substack fails
