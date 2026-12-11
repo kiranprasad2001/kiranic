@@ -1,13 +1,16 @@
-name: Daily AI Slop Generation
+name: Weekly AI Slop Generation
 
 on:
   schedule:
-    # Run every day at 12:00 UTC (8:00 AM EST)
-    - cron: '0 12 * * *'
+    # Weekly, Saturday 12:00 UTC (7:00 AM EST), so the review PR can be merged
+    # before the Monday 14:00 UTC newsletter picks it up.
+    # Previously daily: '0 12 * * *'
+    - cron: '0 12 * * 6'
   workflow_dispatch: # Allow manual trigger
 
 permissions:
   contents: write
+  pull-requests: write
 
 jobs:
   generate-content:
@@ -27,22 +30,35 @@ jobs:
         run: npm ci
 
       - name: Generate New Slop
+        id: generate
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-2.5-flash' }}
         run: node scripts/generate-slop.js
 
-      - name: Publish to Substack
-        env:
-          SUBSTACK_COOKIE: ${{ secrets.SUBSTACK_COOKIE }}
-          SUBSTACK_DOMAIN: ${{ secrets.SUBSTACK_DOMAIN }}
-        run: node scripts/publish-to-substack.js
-        continue-on-error: true # Don't fail the workflow if Substack fails
+      # Substack cross-posting moved to publish-slop-to-substack.yml, which runs
+      # after the review PR below is merged, so nothing goes out unreviewed.
 
-      - name: Commit and Push
-        uses: stefanzweifel/git-auto-commit-action@v4
+      # Open a PR instead of pushing to main. Cloudflare Pages builds a preview
+      # for it; review the facts and links, add your take, then merge.
+      - name: Open review PR
+        uses: peter-evans/create-pull-request@v7
         with:
-          commit_message: "chore(bot): generate daily ai slop"
-          file_pattern: "src/content/slop/**/*.md"
-          commit_user_name: "AI Slop Bot"
-          commit_user_email: "bot@kiranic.com"
+          branch: bot/slop-${{ github.run_id }}
+          commit-message: "chore(bot): weekly ai slop draft"
+          committer: AI Slop Bot <bot@kiranic.com>
+          author: AI Slop Bot <bot@kiranic.com>
+          add-paths: src/content/slop/**/*.md
+          title: "AI Slop draft: ${{ steps.generate.outputs.headline }}"
+          body: |
+            New weekly digest: `${{ steps.generate.outputs.file }}`
+
+            Before merging:
+            - [ ] Each story is real and the facts match the linked source
+            - [ ] Source links open the actual article (no dead redirects, no duplicates)
+            - [ ] Add a short paragraph with your own take, if you have one
+
+            Merging publishes it on kiranic.com, creates the Substack draft, and
+            includes it in Monday's newsletter. Close the PR to discard it.
+          labels: ai-slop
+          delete-branch: true
