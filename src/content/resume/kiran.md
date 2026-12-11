@@ -1,6 +1,6 @@
 ---
 name: "Kiran Prasad"
-title: "Digital Transformation & Product Strategy Leader"
+title: "CCM & AI Solutions Architect"
 email: "kiranprasad2001@gmail.com"
 location: "Toronto, Canada"
 linkedin: "https://linkedin.com/in/kiranprasad2001"
@@ -105,4 +105,4 @@ education:
     degree: "AWS Certified Solutions Architect – Associate, Microsoft Certified: Azure Fundamentals"
 ---
 
-Digital Transformation & Product Strategy Leader with over 13 years of experience orchestrating large-scale legacy modernization and cloud migration initiatives. Expert in bridging the gap between complex legacy infrastructure and modern cloud architecture to drive operational efficiency within Enterprise content management. Proven track record of leading cross-functional teams, managing enterprise roadmaps, and securing significant business value through strategic technical consulting and leading AI/ML initiatives for content validation and automation.
+CCM & AI Solutions Architect with over 13 years of experience orchestrating large-scale legacy modernization and cloud migration initiatives. Expert in bridging the gap between complex legacy infrastructure and modern cloud architecture to drive operational efficiency within Enterprise content management. Proven track record of leading cross-functional teams, managing enterprise roadmaps, and securing significant business value through strategic technical consulting and leading AI/ML initiatives for content validation and automation.
