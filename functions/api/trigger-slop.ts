@@ -3,6 +3,19 @@
 
 interface Env {
     GITHUB_PAT?: string;
+    // Shared secret callers must send in the X-Trigger-Secret header.
+    // If it is not set in the Pages project settings, the endpoint is disabled.
+    TRIGGER_SECRET?: string;
+}
+
+// Constant-time comparison so the secret can't be guessed from response timing.
+async function secretMatches(provided: string, expected: string): Promise<boolean> {
+    const enc = new TextEncoder();
+    const [a, b] = await Promise.all([
+        crypto.subtle.digest('SHA-256', enc.encode(provided)),
+        crypto.subtle.digest('SHA-256', enc.encode(expected)),
+    ]);
+    return crypto.subtle.timingSafeEqual(a, b);
 }
 
 // Strict rate limit: max 2 triggers per IP per minute
@@ -22,6 +35,15 @@ function isRateLimited(ip: string): boolean {
 }
 
 export const onRequestPost: PagesFunction<Env> = async (context) => {
+    // Auth first: without the secret, behave as if the route doesn't exist.
+    // The in-memory rate limiter below is per-isolate only, so it can't be the
+    // only thing standing between the public and a workflow that spends tokens.
+    const expectedSecret = context.env.TRIGGER_SECRET;
+    const providedSecret = context.request.headers.get('X-Trigger-Secret') || '';
+    if (!expectedSecret || !(await secretMatches(providedSecret, expectedSecret))) {
+        return new Response('Not found', { status: 404 });
+    }
+
     const clientAddress = context.request.headers.get('CF-Connecting-IP') || 'unknown';
     if (isRateLimited(clientAddress)) {
         return new Response(JSON.stringify({ error: "Too many requests. Please try again later." }), { status: 429 });

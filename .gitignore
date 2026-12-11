@@ -9,4 +9,7 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 .env
-emails.txt.dev.vars
+emails.txt
+.dev.vars
+# Subscriber imports hold real email addresses and tokens. Never commit them.
+migrations/import_subscribers.sql
