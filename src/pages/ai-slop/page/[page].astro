@@ -1,0 +1,43 @@
+---
+// Older AI Slop digests: /ai-slop/page/2, /ai-slop/page/3, ...
+// Page 1 is /ai-slop itself.
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Navbar from '../../../components/Navbar.astro';
+import Footer from '../../../components/Footer.astro';
+import SlopGrid from '../../../components/SlopGrid.astro';
+import { getSortedSlop, slopPageCount, SLOP_PAGE_SIZE } from '../../../data/slopFeed';
+
+export async function getStaticPaths() {
+    const total = (await getSortedSlop()).length;
+    const lastPage = slopPageCount(total);
+    return Array.from({ length: Math.max(0, lastPage - 1) }, (_, i) => ({
+        params: { page: String(i + 2) },
+    }));
+}
+
+const currentPage = Number(Astro.params.page);
+const allNews = await getSortedSlop();
+const lastPage = slopPageCount(allNews.length);
+const start = (currentPage - 1) * SLOP_PAGE_SIZE;
+const aiNews = allNews.slice(start, start + SLOP_PAGE_SIZE);
+---
+
+<BaseLayout title={`Signals from the Latent Space, page ${currentPage}`} description="Older AI & tech digests from Signals from the Latent Space.">
+    <Navbar />
+
+    <main class="flex-grow">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 py-16 md:py-24">
+            <div class="mb-12">
+                <a href="/ai-slop" class="text-xs font-mono text-brand-ochre hover:underline">← Latest digests</a>
+                <h1 class="font-mono text-3xl md:text-4xl font-bold text-slate-900 dark:text-white mt-4 tracking-tight">
+                    Signals from the Latent Space
+                </h1>
+                <p class="text-slate-500 dark:text-slate-400 mt-2 font-mono text-sm">Page {currentPage} of {lastPage}</p>
+            </div>
+
+            <SlopGrid aiNews={aiNews} currentPage={currentPage} lastPage={lastPage} />
+        </div>
+    </main>
+
+    <Footer />
+</BaseLayout>

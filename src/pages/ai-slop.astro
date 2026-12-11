@@ -6,21 +6,17 @@ import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
 
 import Newsletter from '../components/Newsletter.astro';
-import { getCollection } from 'astro:content';
+import SlopGrid from '../components/SlopGrid.astro';
+import { getSortedSlop, slopPageCount, SLOP_PAGE_SIZE } from '../data/slopFeed';
 
-const IconMap: Record<string, any> = {
-    Bot, Terminal, Cpu, Sparkles, AlertTriangle
-};
-
-const allSlop = await getCollection('slop');
-const aiNews = allSlop.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf()).map(entry => ({
-    ...entry.data,
-    slug: entry.id,
-    icon: IconMap[entry.data.icon] || Bot
-}));
+// Loading, sorting and icon mapping moved to src/data/slopFeed.ts (shared with
+// /ai-slop/page/N). This page shows the newest SLOP_PAGE_SIZE digests.
+const allNews = await getSortedSlop();
+const aiNews = allNews.slice(0, SLOP_PAGE_SIZE);
+const lastPage = slopPageCount(allNews.length);
 ---
 
-<BaseLayout title="Signals from the Latent Space" description="AI-curated daily digest of what matters in AI & tech.">
+<BaseLayout title="Signals from the Latent Space" description="AI-curated weekly digest of what matters in AI & tech.">
     <Navbar />
 
     <main class="flex-grow">
@@ -36,34 +32,11 @@ const aiNews = allSlop.sort((a, b) => b.data.date.valueOf() - a.data.date.valueO
                     Signals from the Latent Space
                 </h1>
                 <p class="text-slate-600 dark:text-slate-400 max-w-xl">
-                    AI-curated daily digest of what matters in AI & tech. Real stories, synthesized by Gemini.
+                    AI-curated weekly digest of what matters in AI & tech. Real stories, synthesized by Gemini and reviewed before publishing.
                 </p>
             </div>
 
-            {/* News Grid */}
-            <div class="grid gap-6 md:grid-cols-2">
-                {aiNews.map((news) => (
-                    <a href={`/ai-slop/${news.slug}`} class="group block border border-slate-200 dark:border-slate-700/50 rounded-lg p-6 hover:border-brand-teal-light dark:hover:border-brand-teal transition-colors bg-white dark:bg-brand-bg">
-                        <div class="flex items-start justify-between mb-4">
-                            <news.icon class="w-5 h-5 text-slate-400 dark:text-slate-500 group-hover:text-brand-teal transition-colors" />
-                            <span class="text-xs font-mono text-slate-400 dark:text-slate-500">
-                                {news.date.toISOString().split('T')[0]}
-                            </span>
-                        </div>
-                        <h2 class="font-semibold text-slate-900 dark:text-white mb-2 group-hover:text-brand-teal transition-colors leading-snug">
-                            {news.headline}
-                        </h2>
-                        <p class="text-slate-500 dark:text-slate-400 text-sm leading-relaxed mb-4 line-clamp-2">
-                            {news.summary}
-                        </p>
-                        <div class="flex flex-wrap gap-2">
-                            {news.tags.map(tag => (
-                                <span class="text-xs font-mono text-slate-400 dark:text-slate-500">#{tag}</span>
-                            ))}
-                        </div>
-                    </a>
-                ))}
-            </div>
+            <SlopGrid aiNews={aiNews} currentPage={1} lastPage={lastPage} />
 
             <Newsletter />
         </div>
