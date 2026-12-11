@@ -1,0 +1,49 @@
+---
+// News grid + pager for the AI Slop listing. Card markup moved here unchanged
+// from src/pages/ai-slop.astro so /ai-slop and /ai-slop/page/N share it.
+import { slopPageHref } from '../data/slopFeed';
+
+interface Props {
+    aiNews: any[];
+    currentPage: number;
+    lastPage: number;
+}
+const { aiNews, currentPage, lastPage } = Astro.props;
+---
+
+{/* News Grid */}
+<div class="grid gap-6 md:grid-cols-2">
+    {aiNews.map((news) => (
+        <a href={`/ai-slop/${news.slug}`} class="group block border border-slate-200 dark:border-slate-700/50 rounded-lg p-6 hover:border-brand-teal-light dark:hover:border-brand-teal transition-colors bg-white dark:bg-brand-bg">
+            <div class="flex items-start justify-between mb-4">
+                <news.icon class="w-5 h-5 text-slate-400 dark:text-slate-500 group-hover:text-brand-teal transition-colors" />
+                <span class="text-xs font-mono text-slate-400 dark:text-slate-500">
+                    {news.date.toISOString().split('T')[0]}
+                </span>
+            </div>
+            <h2 class="font-semibold text-slate-900 dark:text-white mb-2 group-hover:text-brand-teal transition-colors leading-snug">
+                {news.headline}
+            </h2>
+            <p class="text-slate-500 dark:text-slate-400 text-sm leading-relaxed mb-4 line-clamp-2">
+                {news.summary}
+            </p>
+            <div class="flex flex-wrap gap-2">
+                {news.tags.map((tag: string) => (
+                    <span class="text-xs font-mono text-slate-400 dark:text-slate-500">#{tag}</span>
+                ))}
+            </div>
+        </a>
+    ))}
+</div>
+
+{lastPage > 1 && (
+    <nav class="mt-12 flex items-center justify-between font-mono text-sm" aria-label="AI Slop pages">
+        {currentPage > 1
+            ? <a href={slopPageHref(currentPage - 1)} rel="prev" class="text-brand-teal hover:underline">← Newer</a>
+            : <span />}
+        <span class="text-slate-400 dark:text-slate-500">Page {currentPage} of {lastPage}</span>
+        {currentPage < lastPage
+            ? <a href={slopPageHref(currentPage + 1)} rel="next" class="text-brand-teal hover:underline">Older →</a>
+            : <span />}
+    </nav>
+)}

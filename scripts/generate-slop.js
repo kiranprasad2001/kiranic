@@ -92,6 +92,41 @@ async function resolveModel() {
     return FALLBACK;
 }
 
+// Ordered list of models to try. The first is the configured/resolved model;
+// the rest are other flash models, so a 429 quota error on one model (free-tier
+// quotas are per model) falls through to the next instead of failing the run.
+async function resolveModelCandidates() {
+    const STATIC_FALLBACKS = ['gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-2.0-flash'];
+    const candidates = [await resolveModel()];
+
+    try {
+        const res = await fetch(
+            `https://generativelanguage.googleapis.com/v1beta/models?key=${GEMINI_API_KEY}`
+        );
+        if (res.ok) {
+            const { models = [] } = await res.json();
+            const flash = models
+                .filter(m => m.supportedGenerationMethods?.includes('generateContent'))
+                .map(m => m.name.replace('models/', ''))
+                .filter(n => /^gemini-\d+\.\d+-flash/.test(n))
+                .filter(n => !/-(preview|exp|experimental|it|tts|image|live|audio)\b/.test(n))
+                .sort((a, b) => b.localeCompare(a, undefined, { numeric: true }));
+            candidates.push(...flash);
+        }
+    } catch {
+        // Models API unreachable: static fallbacks below still apply
+    }
+
+    candidates.push(...STATIC_FALLBACKS);
+    return [...new Set(candidates)];
+}
+
+// True for errors worth retrying on a different model: quota (429),
+// model not available to this key (404), or still overloaded after retries (503).
+function isModelLevelError(err) {
+    return /API Error: (429|404|503)\b/.test(err?.message || '');
+}
+
 async function callGeminiAPI(prompt, recentHeadlines, model) {
     const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${GEMINI_API_KEY}`;
 
@@ -173,21 +208,22 @@ async function main() {
         const recentHeadlines = getRecentHeadlines(CONTENT_DIR);
         console.log(`Found ${recentHeadlines.length} existing articles.`);
 
-        const model = await resolveModel();
+        const models = await resolveModelCandidates();
+        console.log(`Model candidates: ${models.join(', ')}`);
 
-        console.log("Generating today's AI & Tech digest...");
+        console.log("Generating this week's AI & Tech digest...");
         const prompt = `
-            You are a tech journalist writing a daily digest called "Signals from the Latent Space" 
+            You are a tech journalist writing a weekly digest called "Signals from the Latent Space" 
             for a developer-focused audience. Your job is to research and summarize the most important 
-            AI, machine learning, and tech developments from today or the past 24 hours.
+            AI, machine learning, and tech developments from the past 7 days.
 
             Use web search to find REAL, current stories. Do NOT fabricate or invent news.
 
-            Generate a single digest article that covers 3-5 of the most significant stories. 
+            Generate a single digest article that covers 5-7 of the most significant stories of the week. 
             The article should be:
 
             FORMAT:
-            - A compelling headline that captures the day's theme (e.g., "OpenAI Ships GPT-5, 
+            - A compelling headline that captures the week's theme (e.g., "OpenAI Ships GPT-5, 
               Google Responds with Gemini Ultra 2" or "Open Source LLMs Hit New Benchmarks 
               as Regulation Debate Heats Up")
             - A concise summary (2-3 sentences) for the email digest preview
@@ -200,7 +236,7 @@ async function main() {
             TONE:
             - Professional but approachable — like a smart colleague explaining the news
             - Opinionated where appropriate — don't just summarize, analyze
-            - Concise — respect the reader's time, aim for 600-900 words total
+            - Concise — respect the reader's time, aim for 900-1300 words total
             - Use concrete details: numbers, names, dates
 
             CONTENT SCOPE:
@@ -237,7 +273,21 @@ async function main() {
             }
         `;
 
-        const newItem = await callGeminiAPI(prompt, recentHeadlines, model);
+        let newItem;
+        let lastError;
+        for (const model of models) {
+            try {
+                console.log(`Trying model: ${model}`);
+                newItem = await callGeminiAPI(prompt, recentHeadlines, model);
+                console.log(`Generated with model: ${model}`);
+                break;
+            } catch (err) {
+                lastError = err;
+                if (!isModelLevelError(err)) throw err;
+                console.warn(`Model ${model} unavailable (${err.message.slice(0, 80)}...). Trying next.`);
+            }
+        }
+        if (!newItem) throw lastError || new Error('No model candidates available');
 
         // Metadata
         const date = new Date();
@@ -308,6 +358,13 @@ ${newItem.content}${sourcesSection}
 
         fs.writeFileSync(filePath, fileContent);
         console.log(`Success! Digest generated at: ${filePath}`);
+
+        // Hand the file and headline to the workflow so it can title the review PR
+        if (process.env.GITHUB_OUTPUT) {
+            const relPath = path.relative(process.cwd(), filePath);
+            const oneLine = String(newItem.headline).replace(/[\r\n]+/g, ' ');
+            fs.appendFileSync(process.env.GITHUB_OUTPUT, `file=${relPath}\nheadline=${oneLine}\n`);
+        }
 
     } catch (error) {
         console.error("Failed to generate digest:", error);
