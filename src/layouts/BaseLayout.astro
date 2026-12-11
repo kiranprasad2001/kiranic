@@ -1,5 +1,16 @@
 ---
 import '../styles/global.css';
+// Self-hosted fonts (latin subsets are bundled by Vite), replacing Google Fonts:
+// faster first paint and no visitor data sent to Google.
+import '@fontsource/ibm-plex-mono/400.css';
+import '@fontsource/ibm-plex-mono/500.css';
+import '@fontsource/ibm-plex-mono/600.css';
+import '@fontsource/ibm-plex-mono/700.css';
+import '@fontsource/ibm-plex-sans/300.css';
+import '@fontsource/ibm-plex-sans/400.css';
+import '@fontsource/ibm-plex-sans/500.css';
+import '@fontsource/ibm-plex-sans/600.css';
+import '@fontsource/ibm-plex-sans/700.css';
 import CommandPalette from '../components/CommandPalette.astro';
 import EasterEgg from '../components/EasterEgg.astro';
 import Terminal from '../components/Terminal.astro';
@@ -23,7 +34,7 @@ const fullTitle = `${title} | Kiran Prasad`;
 		<meta charset="UTF-8" />
 		<meta name="description" content={description} />
         {keywords && <meta name="keywords" content={keywords} />}
-		<meta name="viewport" content="width=device-width" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<meta name="generator" content={Astro.generator} />
 
@@ -55,6 +66,8 @@ const fullTitle = `${title} | Kiran Prasad`;
             "name": "Kiran Prasad",
             "url": "https://kiranic.com",
             "jobTitle": "CCM & AI Solutions Architect",
+            "worksFor": { "@type": "Organization", "name": "Tata Consultancy Services" },
+            "address": { "@type": "PostalAddress", "addressLocality": "Toronto", "addressCountry": "CA" },
             "knowsAbout": ["Customer Communication Management", "Generative AI", "AI Solutions Architecture", "Quadient Inspire", "SmartComms", "Oracle Documaker", "Digital Transformation", "Cloud Strategy", "AWS"],
             "sameAs": [
                 "https://github.com/kiranprasad2001",
@@ -62,13 +75,13 @@ const fullTitle = `${title} | Kiran Prasad`;
             ]
         })} />
 
-        {/* Fonts */}
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+        {/* Fonts: self-hosted via @fontsource (imported in the frontmatter above) */}
         
         <script is:inline>
-            if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            // localStorage can throw (privacy modes, sandboxed iframes); fall back to the OS setting.
+            let storedTheme = null;
+            try { storedTheme = localStorage.theme; } catch (e) {}
+            if (storedTheme === 'dark' || (!storedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
             document.documentElement.classList.add('dark');
             } else {
             document.documentElement.classList.remove('dark');
